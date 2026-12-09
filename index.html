@@ -34,6 +34,23 @@
         <section class="catalog" id="catalog">
             <h2 class="catalog_title">КАТАЛОГ</h2>
 
+            <div class="filters">
+                <input type="search" id="fSearch" class="field" placeholder="Поиск по исполнителю или альбому">
+                <select id="fType" class="field">
+                    <option value="">Любой тип</option>
+                    <option>Оригинал</option>
+                    <option>Переиздание</option>
+                </select>
+                <select id="fCountry" class="field"><option value="">Любая страна</option></select>
+                <select id="fSort" class="field">
+                    <option value="">Без сортировки</option>
+                    <option value="asc">Сначала дешёвые</option>
+                    <option value="desc">Сначала дорогие</option>
+                </select>
+                <button class="btn btn_small" id="fReset">Сбросить</button>
+            </div>
+
+            <p class="found" id="found"></p>
             <div class="catalog_grid" id="grid"></div>
         </section>
     </main>
