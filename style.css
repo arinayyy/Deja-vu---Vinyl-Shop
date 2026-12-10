@@ -96,4 +96,3 @@ a { text-decoration: none; color: inherit; }
 .cart_remove { background: none; border: none; color: #8B2020; font-weight: 700; cursor: pointer; }
 .cart_foot { padding: 20px 24px; border-top: 2px solid #8B2020; display: flex; flex-direction: column; gap: 16px; }
 .cart_total { font: 800 22px 'Inter'; }
-
