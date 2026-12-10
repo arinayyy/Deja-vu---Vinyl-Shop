@@ -11,6 +11,56 @@ const PRODUCTS = [
 const $ = id => document.getElementById(id);
 const fmt = n => n.toLocaleString('ru-RU');
 
+// ---------- Корзина: { id: количество } ----------
+let cart = {};
+
+function changeQty(id, delta) {
+    cart[id] = (cart[id] || 0) + delta;
+    if (cart[id] <= 0) delete cart[id];
+    renderCart();
+}
+
+function removeItem(id) {
+    delete cart[id];
+    renderCart();
+}
+
+function renderCart() {
+    const ids = Object.keys(cart);
+    let total = 0, count = 0;
+
+    $('cartItems').innerHTML = ids.length ? ids.map(id => {
+        const p = PRODUCTS.find(x => x.id === +id);
+        if (!p) return '';
+        const qty = cart[id];
+        total += p.price * qty;
+        count += qty;
+        return `
+        <div class="cart_row">
+            <img src="${p.img}" alt="${p.artist}">
+            <div>
+                <p class="cart_name">${p.artist}</p>
+                <p class="cart_sub">${p.album} · ${fmt(p.price)} руб.</p>
+                <div class="qty">
+                    <button data-act="dec" data-id="${p.id}">−</button>
+                    <span>${qty}</span>
+                    <button data-act="inc" data-id="${p.id}">+</button>
+                </div>
+            </div>
+            <button class="cart_remove" data-act="del" data-id="${p.id}">Убрать</button>
+        </div>`;
+    }).join('') : '<p class="cart_empty">Корзина пуста. Добавьте пластинку из каталога.</p>';
+
+    $('cartTotal').textContent = fmt(total);
+    $('cartCount').textContent = count;
+    $('cartClear').style.display = ids.length ? '' : 'none';
+}
+
+function toggleCart(open) {
+    $('cart').classList.toggle('open', open);
+    $('overlay').classList.toggle('open', open);
+}
+
 // ---------- Каталог и фильтры ----------
 function getFiltered() {
     const q = $('fSearch').value.trim().toLowerCase();
@@ -40,6 +90,7 @@ function renderCatalog() {
             <p class="card_info">${p.style}</p>
             <p class="card_info">${p.type} · ${p.condition}</p>
             <p class="card_price">${fmt(p.price)} руб.</p>
+            <button class="card_buy" data-id="${p.id}">В корзину</button>
         </div>`).join('')
         : '<p class="empty">Ничего не найдено. Измените фильтры или нажмите «Сбросить».</p>';
 }
@@ -59,5 +110,33 @@ $('fReset').addEventListener('click', () => {
     renderCatalog();
 });
 
+$('grid').addEventListener('click', e => {
+    const btn = e.target.closest('.card_buy');
+    if (!btn) return;
+    changeQty(+btn.dataset.id, 1);
+    toggleCart(true);
+});
+
+$('cartItems').addEventListener('click', e => {
+    const btn = e.target.closest('button[data-act]');
+    if (!btn) return;
+    const id = +btn.dataset.id;
+    if (btn.dataset.act === 'inc') changeQty(id, 1);
+    if (btn.dataset.act === 'dec') changeQty(id, -1);
+    if (btn.dataset.act === 'del') removeItem(id);
+});
+
+$('cartClear').addEventListener('click', () => {
+    cart = {};
+    renderCart();
+});
+
+$('cartToggle').addEventListener('click', () => toggleCart(true));
+$('cartClose').addEventListener('click', () => toggleCart(false));
+$('overlay').addEventListener('click', () => toggleCart(false));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') toggleCart(false); });
+
+// ---------- Старт ----------
 fillCountries();
 renderCatalog();
+renderCart();

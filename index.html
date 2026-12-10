@@ -17,6 +17,7 @@
             <a href="#catalog">Каталог</a>
             <a href="#about">О нас</a>
         </nav>
+        <button class="cart_toggle" id="cartToggle">Корзина (<span id="cartCount">0</span>)</button>
     </div>
 </header>
 
@@ -62,6 +63,18 @@
     </footer>
 </div>
 
+<div class="overlay" id="overlay"></div>
+<aside class="cart" id="cart">
+    <div class="cart_head">
+        <h2>Корзина</h2>
+        <button class="cart_close" id="cartClose" aria-label="Закрыть">×</button>
+    </div>
+    <div class="cart_items" id="cartItems"></div>
+    <div class="cart_foot">
+        <p class="cart_total">Итого: <span id="cartTotal">0</span> руб.</p>
+        <button class="btn" id="cartClear">Очистить корзину</button>
+    </div>
+</aside>
 
 <script src="script.js"></script>
 </body>
